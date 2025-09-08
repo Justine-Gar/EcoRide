@@ -30,6 +30,7 @@
         "twig/twig": "^2.12|^3.0"
     },
     "require-dev": {
+        "phpunit/phpunit": "^10.0",
         "symfony/maker-bundle": "^1.61"
     },
     "config": {
@@ -38,7 +39,11 @@
             "symfony/flex": true,
             "symfony/runtime": true
         },
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "ext-mongodb": "1.16.0"
+        },
+        "platform-check": false
     },
     "autoload": {
         "psr-4": {
@@ -69,6 +74,17 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "test": "./vendor/bin/phpunit",
+        "test:unit": "./vendor/bin/phpunit tests/Unit/",
+        "test:functional": "./vendor/bin/phpunit tests/Functional/",
+        "test:integration": "./vendor/bin/phpunit tests/Integration/",
+        "test:coverage": "./vendor/bin/phpunit --coverage-html var/coverage",
+        "db:test:reset": [
+            "php bin/console doctrine:database:drop --force --env=test || true",
+            "php bin/console doctrine:database:create --env=test",
+            "php bin/console doctrine:schema:create --env=test",
+            "php bin/console doctrine:fixtures:load --env=test --no-interaction"
         ]
     },
     "conflict": {

@@ -17,3 +17,7 @@
 ###> Fichier système ###
 .DS_Store
 ###< Fichier système ###
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
